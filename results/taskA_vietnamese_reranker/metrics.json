@@ -1,0 +1,36 @@
+{
+  "task": "Task A",
+  "method": "crossencoder",
+  "result_type": "model_evaluation",
+  "description": "Task A CrossEncoder sense reranker evaluated on hard_pool only by Top-k Accuracy and MRR.",
+  "config": {
+    "test_file": "/kaggle/input/datasets/mhoangg/data-of-taska/taskA_test.jsonl",
+    "pool_file": "/kaggle/input/datasets/mhoangg/uidddd/kb_gold_uid.jsonl",
+    "model_path": "/kaggle/working/models/taskA_vietnamese_reranker",
+    "result_dir": "/kaggle/working/results/taskA",
+    "max_length": 512,
+    "batch_size": 16,
+    "top_k_limit": 0,
+    "save_details": true,
+    "device": "cuda",
+    "evaluated_pool": "hard_pool",
+    "pool_field": "candidate_uid_pool"
+  },
+  "pool_stats": {
+    "pool_rows": 32433,
+    "pool_entries": 32433,
+    "pool_missing_uid": 0,
+    "pool_duplicate_uid": 0
+  },
+  "results": {
+    "total": 303,
+    "top1": 1.0,
+    "top3": 1.0,
+    "top5": 1.0,
+    "mrr": 1.0,
+    "gold_missing": 0,
+    "no_candidate": 0,
+    "prediction_errors": 0,
+    "time_seconds": 227.48
+  }
+}

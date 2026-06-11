@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kết quả gợi ý - Vocabb</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+    {% set pos_labels = {
+      'any': 'Bất kỳ',
+      'noun': 'noun (danh từ)',
+      'verb': 'verb (động từ)',
+      'adj': 'adj (tính từ)',
+      'adv': 'adv (trạng từ)'
+    } %}
+
+    <header class="topbar result-topbar">
+      <div class="page-container result-nav">
+        <div class="result-title-group">
+          <a href="{{ url_for('index') }}">← Quay lại</a>
+          <span class="divider">|</span>
+          <strong>Kết quả gợi ý</strong>
+        </div>
+        <span class="runtime-text">{{ elapsed }}s · {{ candidate_count }} ứng viên</span>
+      </div>
+    </header>
+
+    <main class="page-container result-page fade-in">
+      <section class="context-card">
+        <h2>Ngữ cảnh đầu vào</h2>
+
+        <p class="context-line">
+          <b>Câu gốc:</b>
+          <span id="sentence-text" data-focus="{{ focus|e }}">{{ sentence }}</span>
+        </p>
+
+        <p class="context-line preview-line" id="preview-line" hidden>
+          <b>Câu sau khi thay:</b>
+          <span id="preview-text"></span>
+        </p>
+
+        <button type="button" class="reset-sentence-btn" id="reset-sentence-btn" hidden>
+          Khôi phục câu gốc
+        </button>
+
+        <p class="context-meta">
+          <span>Từ mục tiêu: {{ focus }}</span>
+          <i>|</i>
+          <span>Từ loại yêu cầu: {{ pos_labels.get(pos_filter, pos_filter) }}</span>
+          <i>|</i>
+          <span>Top-k: {{ top_n|default(df|length) }}</span>
+        </p>
+      </section>
+
+      <h2 class="section-title">Top-{{ top_n|default(df|length) }} ứng viên thay thế phù hợp nhất</h2>
+
+      <section class="result-list" aria-label="Danh sách gợi ý từ thay thế">
+        {% for row in df %}
+        <article class="suggestion-card">
+          <div class="rank-badge">#{{ loop.index }}</div>
+
+          <div class="suggestion-body">
+            <div class="suggestion-heading">
+              <div>
+                <span class="candidate-label">Ứng viên thay thế</span>
+                <h3>{{ row.target }}</h3>
+              </div>
+              <span class="pos-badge">{{ row.pos or "unknown" }}</span>
+            </div>
+
+            {% if row.definition is defined and row.definition %}
+            <p class="suggestion-definition">{{ row.definition }}</p>
+            {% endif %}
+
+            <div class="card-actions">
+              <p class="score-line">
+                <span>Điểm phù hợp: {{ row.score }}</span>
+                {% if row.candidate_source is defined and row.candidate_source %}
+                <span>Nguồn: {{ row.candidate_source }}</span>
+                {% endif %}
+              </p>
+
+              <button
+                type="button"
+                class="replace-word-btn"
+                data-word="{{ row.target|e }}">
+                Thay vào câu
+              </button>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

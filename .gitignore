@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Large data
+data/source/
+data/vi-wordnet/
+data/ViData/
+data/taskA/
+data/taskB/
+data/final/
+
+# Models
+models/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Results
+results/*/predictions.jsonl
+results/*/error_cases.jsonl
+logs/
+*.log
+
+# Cache
+.cache/
+huggingface/
+.cache_huggingface/
+
+# OS
+.DS_Store
+Thumbs.db

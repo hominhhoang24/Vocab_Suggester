@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vocabb - Hệ thống gợi ý từ thay thế</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+
+  <body>
+    <header class="topbar topbar-home">
+      <div class="page-container">
+        <h1>Vocabb</h1>
+        <p>Hệ thống gợi ý từ thay thế theo ngữ cảnh tiếng Việt</p>
+      </div>
+    </header>
+
+    <main class="page-container main-page fade-in">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, msg in messages %}
+          <div class="alert alert-{{ 'warning' if category=='warning' else 'info' }} compact-alert">
+            {{ msg }}
+          </div>
+        {% endfor %}
+      {% endif %}
+      {% endwith %}
+
+      <section class="panel input-panel input-panel-large">
+        <div class="panel-heading">
+          <h2>Nhập câu và từ cần thay thế</h2>
+          <p class="panel-subtitle">
+            Hệ thống sử dụng Task A để chọn nghĩa theo ngữ cảnh, lấy ứng viên từ gold seed và dùng Task B để xếp hạng theo mức độ phù hợp.
+          </p>
+        </div>
+
+        <form method="post" action="{{ url_for('suggest') }}" class="suggest-form">
+          <div class="field-block">
+            <label for="sentence">Nhập câu</label>
+            <textarea
+              id="sentence"
+              name="sentence"
+              rows="7"
+              placeholder="Ví dụ: Bộ phim này rất hay và thú vị, ai cũng nên xem qua một lần."
+              required></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="field-block field-focus">
+              <label for="focus_word">Từ cần thay thế</label>
+              <input
+                id="focus_word"
+                name="focus_word"
+                placeholder="Ví dụ: hay">
+            </div>
+
+            <div class="field-block field-pos">
+              <label for="pos_filter">Từ loại</label>
+              <select id="pos_filter" name="pos_filter">
+                <option value="any" selected>Bất kỳ</option>
+                <option value="noun">Danh từ (noun)</option>
+                <option value="verb">Động từ (verb)</option>
+                <option value="adj">Tính từ (adj)</option>
+                <option value="adv">Trạng từ (adv)</option>
+              </select>
+            </div>
+
+            <div class="field-block field-topn">
+              <label for="top_n">Số gợi ý</label>
+              <input
+                id="top_n"
+                name="top_n"
+                value="5"
+                type="number"
+                min="1"
+                max="20">
+            </div>
+          </div>
+
+          <button class="btn-submit" type="submit">Gợi ý từ thay thế</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

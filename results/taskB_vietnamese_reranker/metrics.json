@@ -1,0 +1,28 @@
+{
+  "task": "Task B",
+  "method": "crossencoder_v1",
+  "result_type": "model_evaluation",
+  "description": "Task B CrossEncoder substitute reranker evaluated by Top-k Accuracy and MRR on ranking groups.",
+  "config": {
+    "test_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_test.jsonl",
+    "model_path": "/kaggle/input/datasets/mhoangg/modelb",
+    "out_dir": "/kaggle/working/results/taskB",
+    "max_length": 512,
+    "batch_size": 16,
+    "top_error_limit": 200,
+    "device": "cuda"
+  },
+  "results": {
+    "ranking_test": {
+      "total": 444,
+      "top1": 0.894144,
+      "top3": 0.984234,
+      "top5": 0.995495,
+      "mrr": 0.937487,
+      "empty_gold": 0,
+      "empty_candidates": 0,
+      "prediction_errors": 0,
+      "time_seconds": 153.59
+    }
+  }
+}

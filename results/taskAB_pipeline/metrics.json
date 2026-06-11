@@ -1,0 +1,71 @@
+{
+  "task": "Task A -> Task B",
+  "method": "pipeline_taskA_taskB",
+  "result_type": "pipeline_evaluation",
+  "description": "Task A selects sense from gold/silver KB, then Task B reranks substitute candidates from the test ranking group. Gold UID is used only for metrics, not for choosing Task B input.",
+  "config": {
+    "test_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_test.jsonl",
+    "kb_file": "/kaggle/input/datasets/mhoangg/uid-uid/kb_gold_uid.jsonl",
+    "allowed_kb_tiers": [
+      "gold",
+      "silver"
+    ],
+    "taskA_model_path": "/kaggle/input/datasets/mhoangg/modela",
+    "taskB_model_path": "/kaggle/input/datasets/mhoangg/modelb",
+    "taskb_all_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_all.jsonl",
+    "taskb_train_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_train.jsonl",
+    "taskb_dev_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_dev.jsonl",
+    "taskb_test_file": "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_test.jsonl",
+    "out_dir": "/kaggle/working/results/taskAB_pipeline",
+    "max_length_a": 512,
+    "max_length_b": 512,
+    "batch_size_a": 16,
+    "batch_size_b": 16,
+    "device": "cuda"
+  },
+  "clean_gloss_report": {
+    "clean_gloss_source_files": [
+      "/kaggle/input/datasets/mhoangg/data-of-taskb/taskB_ranking_all.jsonl"
+    ],
+    "clean_gloss_rows": 2918,
+    "clean_gloss_uid_count": 1988,
+    "clean_pos_uid_count": 1988
+  },
+  "kb_index_report": {
+    "kb_rows_seen": 32433,
+    "kb_rows_kept": 3881,
+    "missing_uid": 0,
+    "missing_target": 0,
+    "missing_gloss": 0,
+    "tier_not_allowed": 28552,
+    "duplicate_uid_for_target": 0,
+    "allowed_tiers": [
+      "gold",
+      "silver"
+    ],
+    "target_count": 3708
+  },
+  "gloss_usage": {
+    "clean_gloss_used": 438,
+    "raw_gloss_used": 6,
+    "note": "Gloss/POS for Task B is selected only from Task A selected_uid, never from gold_uid."
+  },
+  "results": {
+    "pipeline_test": {
+      "total": 444,
+      "top1": 0.894144,
+      "top3": 0.984234,
+      "top5": 0.995495,
+      "mrr": 0.937487,
+      "taskA_gold_uid_total": 444,
+      "taskA_gold_uid_hit": 435,
+      "taskA_gold_uid_acc": 0.97973,
+      "no_sense": 0,
+      "empty_gold": 0,
+      "empty_candidates": 0,
+      "prediction_errors": 0,
+      "skipped_missing_context_target": 0,
+      "time_seconds": 161.43
+    }
+  }
+}
